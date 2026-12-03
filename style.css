@@ -10,8 +10,8 @@
   --danger: #d62828;
   --text-dark: #1f2937;
   --white: #ffffff;
-  --shadow: 0 8px 24px rgba(27, 67, 50, 0.14);
-  --radius: 18px;
+  --shadow: 0 8px 24px rgba(27, 67, 50, 0.16);
+  --radius: 16px;
 }
 
 * {
@@ -30,7 +30,7 @@ body {
   background: linear-gradient(135deg, #d8f3dc 0%, #b7e4c7 100%);
   color: var(--text-dark);
   min-height: 100vh;
-  line-height: 1.5;
+  line-height: 1.4;
 }
 
 h1,
@@ -49,8 +49,8 @@ h3 {
   font-family: "Rubik", sans-serif;
   border: none;
   border-radius: 12px;
-  padding: 12px 22px;
-  font-size: 1rem;
+  padding: 10px 20px;
+  font-size: 0.95rem;
   cursor: pointer;
   transition:
     transform 0.15s ease,
@@ -64,7 +64,7 @@ h3 {
 
 .btn:hover {
   transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
 }
 
 .btn:active {
@@ -87,135 +87,164 @@ h3 {
 }
 
 .btn-large {
-  font-size: 1.15rem;
-  padding: 14px 30px;
+  font-size: 1.05rem;
+  padding: 12px 26px;
 }
 
 .btn-small {
-  padding: 8px 14px;
-  font-size: 0.9rem;
+  padding: 6px 12px;
+  font-size: 0.85rem;
 }
 
-/* Vstupní obrazovka */
+/* 1. ÚVODNÍ OBRAZOVKA – mapa mýtiny jako kulisa, minimální průhledný rámeček */
 .screen {
-  min-height: 100vh;
+  height: 100vh;
+  overflow: hidden;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 20px;
+  padding: 16px;
+  background-image:
+    linear-gradient(rgba(15, 35, 25, 0.12), rgba(15, 35, 25, 0.22)),
+    url("images/mapa-mytiny.jpg");
+  background-size: cover;
+  background-position: center;
 }
 
 .login-card {
-  background: var(--white);
-  max-width: 520px;
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  max-width: 460px;
   width: 100%;
-  padding: 36px;
-  border-radius: var(--radius);
-  box-shadow: var(--shadow);
+  padding: 24px 28px;
+  border-radius: 22px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
   text-align: center;
-  border: 4px solid var(--forest-light);
+  border: 2px solid rgba(255, 255, 255, 0.85);
 }
 
 .badge {
   display: inline-block;
-  background: var(--forest-pale);
+  background: rgba(216, 243, 220, 0.9);
   color: var(--forest-dark);
   font-weight: 800;
-  padding: 4px 14px;
+  padding: 3px 12px;
   border-radius: 20px;
-  font-size: 0.85rem;
-  margin-bottom: 12px;
+  font-size: 0.8rem;
+  margin-bottom: 8px;
 }
 
 .login-card h1 {
-  font-size: 1.9rem;
-  margin-bottom: 16px;
+  font-size: 1.6rem;
+  margin-bottom: 10px;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.8);
 }
 
 .story-quote {
-  background: var(--cream);
-  border-left: 5px solid var(--wood);
-  padding: 14px;
+  background: rgba(254, 250, 224, 0.88);
+  border-left: 4px solid var(--wood);
+  padding: 10px 12px;
   border-radius: 10px;
-  margin-bottom: 20px;
+  margin-bottom: 12px;
+  font-size: 0.92rem;
   font-style: italic;
   text-align: left;
 }
 
+.login-card > p {
+  font-size: 0.92rem;
+  margin-bottom: 12px;
+  font-weight: 600;
+}
+
 .form-group {
   text-align: left;
-  margin-bottom: 16px;
+  margin-bottom: 10px;
 }
 
 .form-group label {
   display: block;
   font-weight: 700;
-  margin-bottom: 6px;
+  font-size: 0.88rem;
+  margin-bottom: 4px;
 }
 
 .form-group input {
   width: 100%;
-  padding: 12px 14px;
-  border: 2px solid #cbd5e1;
+  padding: 9px 12px;
+  border: 2px solid rgba(45, 106, 79, 0.45);
+  background: rgba(255, 255, 255, 0.92);
   border-radius: 10px;
-  font-size: 1rem;
+  font-size: 0.95rem;
   font-family: inherit;
 }
 
 .form-group input:focus {
   outline: none;
   border-color: var(--forest-main);
+  background: var(--white);
+}
+
+/* HLAVNÍ HERNÍ ROZVRŽENÍ BEZ SCROLOVÁNÍ (100vh) */
+#game-wrapper {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
 }
 
 /* Horní lišta */
 .top-bar {
   background: var(--forest-dark);
   color: var(--white);
-  padding: 12px 24px;
+  padding: 8px 20px;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  gap: 10px;
+  flex-shrink: 0;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
 }
 
 .top-left,
 .top-right {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
 }
 
 .game-title {
   font-family: "Rubik", sans-serif;
-  font-size: 1.2rem;
+  font-size: 1.05rem;
   font-weight: 700;
 }
 
 .code-display {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   background: rgba(255, 255, 255, 0.12);
-  padding: 6px 14px;
-  border-radius: 12px;
+  padding: 4px 12px;
+  border-radius: 10px;
+  font-size: 0.9rem;
 }
 
 .code-slots {
   display: flex;
-  gap: 6px;
+  gap: 5px;
 }
 
 .code-slot {
-  width: 32px;
-  height: 36px;
+  width: 26px;
+  height: 30px;
   background: var(--white);
   color: var(--forest-dark);
   font-family: "Rubik", sans-serif;
   font-weight: 800;
-  font-size: 1.2rem;
-  border-radius: 8px;
+  font-size: 1.05rem;
+  border-radius: 6px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -228,211 +257,305 @@ h3 {
 
 .player-badge {
   background: var(--forest-main);
-  padding: 6px 12px;
+  padding: 4px 10px;
   border-radius: 20px;
   font-weight: 700;
-  font-size: 0.9rem;
+  font-size: 0.85rem;
 }
 
-/* Průvodce mýval */
+/* Kompaktní lišta průvodce mývala */
 .guide-box {
-  max-width: 960px;
-  margin: 20px auto 0;
+  max-width: 1040px;
+  width: calc(100% - 24px);
+  margin: 8px auto 0;
   background: var(--cream);
-  border: 3px solid var(--wood);
-  border-radius: var(--radius);
-  padding: 12px 20px;
+  border: 2px solid var(--wood);
+  border-radius: 14px;
+  padding: 6px 14px;
   display: flex;
   align-items: center;
-  gap: 16px;
-  box-shadow: var(--shadow);
-}
-
-.guide-avatar-img {
-  width: 68px !important;
-  height: 68px !important;
-  min-width: 68px;
-  border-radius: 50%;
-  object-fit: cover;
+  gap: 12px;
   flex-shrink: 0;
-  border: 3px solid var(--wood);
-  background: var(--white);
-}
-
-/* Hlavní plocha */
-#main-stage {
-  max-width: 960px;
-  margin: 20px auto 40px;
-  padding: 0 16px;
-}
-
-/* Mapa mýtiny */
-.map-container {
-  background-color: var(--white);
-  background-image:
-    linear-gradient(rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0.28)),
-    url("images/mapa-mytiny.jpg");
-  background-size: cover;
-  background-position: center;
-  border-radius: var(--radius);
-  padding: 24px;
-  box-shadow: var(--shadow);
-  border: 4px solid var(--forest-main);
-}
-
-.map-header {
-  text-align: center;
-  margin-bottom: 20px;
-  background: rgba(255, 255, 255, 0.92);
-  padding: 12px 20px;
-  border-radius: 14px;
-  width: 100%;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
 }
 
-.stations-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 16px;
+.guide-avatar-img {
+  width: 48px !important;
+  height: 48px !important;
+  min-width: 48px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--wood);
+  background: var(--white);
 }
 
+.guide-content {
+  font-size: 0.92rem;
+  line-height: 1.35;
+}
+
+/* Hlavní plocha – roztáhne se přesně do zbytku obrazovky */
+#main-stage {
+  flex: 1;
+  max-width: 1040px;
+  width: 100%;
+  margin: 8px auto 12px;
+  padding: 0 12px;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.view {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+/* 2. MAPA MÝTINY – kruhové medailonky rozeseté po mapě bez bílých boxů */
+.map-container {
+  flex: 1;
+  position: relative;
+  background-color: #cdeac0;
+  background-image: url("images/mapa-mytiny.jpg");
+  background-size: cover;
+  background-position: center;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  border: 3px solid var(--forest-main);
+  overflow: hidden;
+}
+
+.map-header {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(4px);
+  padding: 6px 20px;
+  border-radius: 999px;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  border: 2px solid var(--forest-light);
+  z-index: 5;
+  white-space: nowrap;
+}
+
+.map-header h2 {
+  font-size: 1.1rem;
+  margin: 0;
+}
+
+.map-header p {
+  font-size: 0.8rem;
+  color: #374151;
+}
+
+.stations-grid {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+/* Kruhový bod stanoviště bez rámečku karty */
 .station-card {
-  background: rgba(255, 255, 255, 0.94);
-  border: 3px solid var(--forest-light);
-  border-radius: 16px;
-  padding: 16px;
+  position: absolute;
+  transform: translate(-50%, -50%);
+  background: transparent;
+  border: none;
+  padding: 0;
   text-align: center;
   cursor: pointer;
-  transition: all 0.2s ease;
-  position: relative;
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
   display: flex;
   flex-direction: column;
   align-items: center;
+  transition: transform 0.2s ease;
+  z-index: 3;
+  width: 155px;
 }
 
 .station-card:hover {
-  transform: translateY(-4px);
-  background: #ffffff;
-  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.18);
-}
-
-.station-card.completed {
-  background: rgba(255, 243, 205, 0.96);
-  border-color: var(--gold);
-}
-
-.station-final {
-  background: rgba(253, 228, 207, 0.96);
-  border-color: var(--wood);
+  transform: translate(-50%, -54%) scale(1.07);
+  z-index: 6;
 }
 
 .station-status {
-  display: inline-block;
   background: var(--forest-dark);
   color: var(--white);
-  font-size: 0.78rem;
+  font-size: 0.72rem;
   font-weight: 800;
-  padding: 3px 10px;
+  padding: 2px 9px;
   border-radius: 12px;
-  margin-bottom: 8px;
+  margin-bottom: -10px;
+  z-index: 2;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
 }
 
 .station-card.completed .station-status {
   background: #d97706;
 }
 
+.station-final .station-status {
+  background: var(--wood-dark);
+}
+
 .station-icon-img {
-  width: 76px !important;
-  height: 76px !important;
+  width: 96px !important;
+  height: 96px !important;
+  border-radius: 50%;
   object-fit: contain;
-  display: block;
-  margin: 4px auto 8px;
+  background: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.95) 55%,
+    rgba(255, 255, 255, 0.65) 100%
+  );
+  border: 3px solid var(--white);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+  padding: 6px;
+}
+
+.station-card.completed .station-icon-img {
+  border-color: var(--gold);
+  box-shadow: 0 0 18px rgba(255, 183, 3, 0.85);
+}
+
+.station-final .station-icon-img {
+  width: 106px !important;
+  height: 106px !important;
+  border-color: var(--gold);
 }
 
 .station-card h3 {
-  font-size: 1.12rem;
-  margin-bottom: 4px;
+  margin-top: 5px;
+  font-size: 0.84rem;
+  line-height: 1.2;
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--forest-dark);
+  padding: 3px 9px;
+  border-radius: 10px;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.22);
+  border: 1px solid rgba(45, 106, 79, 0.3);
 }
 
+/* Skrytí podtitulku na mapě, aby nezakrýval kresbu mýtiny */
 .station-card p {
-  font-size: 0.88rem;
-  color: #374151;
+  display: none;
 }
 
-/* Karty úkolů a ilustrace stanovišť */
+/* Rozmístění jednotlivých stanovišť přímo na prvky na mapě */
+#card-station-1 {
+  top: 68%;
+  left: 17%;
+} /* Mýtná brána u potoka vlevo dole */
+#card-station-2 {
+  top: 75%;
+  left: 82%;
+} /* Mývalova komůrka vpravo dole */
+#card-station-3 {
+  top: 67%;
+  left: 50%;
+} /* Stezka z kamenů uprostřed */
+#card-station-4 {
+  top: 43%;
+  left: 45%;
+} /* Zápisník strážce u stolu pod stromem */
+#card-station-5 {
+  top: 34%;
+  left: 16%;
+} /* Hádanky u lesa vlevo nahoře */
+#card-station-final {
+  top: 31%;
+  left: 81%;
+} /* Finální brána vpravo nahoře */
+
+/* 3. JEDNOTLIVÉ ÚKOLY – kompaktní rozvržení bez scrolování */
 .task-card {
+  flex: 1;
   background: var(--white);
   border-radius: var(--radius);
-  padding: 24px;
+  padding: 14px 20px;
   box-shadow: var(--shadow);
   border: 3px solid var(--forest-light);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 0;
+  overflow: hidden;
 }
 
 .station-banner {
   width: 100%;
-  max-height: 240px;
-  aspect-ratio: 16 / 9;
+  height: 125px;
+  max-height: 18vh;
   object-fit: cover;
   object-position: center;
-  border-radius: 12px;
-  margin-bottom: 18px;
+  border-radius: 10px;
+  margin-bottom: 10px;
   border: 2px solid var(--forest-pale);
-  display: block;
+  flex-shrink: 0;
 }
 
 .task-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  flex-wrap: wrap;
   gap: 10px;
   border-bottom: 2px solid var(--forest-pale);
-  padding-bottom: 14px;
-  margin-bottom: 16px;
+  padding-bottom: 8px;
+  margin-bottom: 8px;
+  flex-shrink: 0;
+}
+
+.task-header h2 {
+  font-size: 1.2rem;
 }
 
 .progress-pill {
   background: var(--forest-pale);
   color: var(--forest-dark);
   font-weight: 800;
-  padding: 6px 14px;
+  padding: 4px 12px;
   border-radius: 20px;
+  font-size: 0.88rem;
 }
 
 .task-instruction {
-  font-size: 1.05rem;
-  margin-bottom: 20px;
+  font-size: 0.95rem;
+  margin-bottom: 10px;
+  flex-shrink: 0;
 }
 
 .sentence-box,
 .riddle-box {
   background: var(--cream);
   border: 2px dashed var(--wood);
-  border-radius: 14px;
-  padding: 24px;
-  font-size: 1.4rem;
+  border-radius: 12px;
+  padding: 14px 18px;
+  font-size: 1.22rem;
   font-weight: 700;
   text-align: center;
-  margin-bottom: 24px;
+  margin-bottom: 12px;
 }
 
 /* 1. stanoviště - volba ze 2 */
 .choices-two {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 16px;
-  max-width: 520px;
+  gap: 14px;
+  max-width: 500px;
+  width: 100%;
   margin: 0 auto;
 }
 
 .choice-btn {
   background: var(--forest-pale);
   border: 3px solid var(--forest-main);
-  border-radius: 14px;
-  padding: 18px;
+  border-radius: 12px;
+  padding: 12px 16px;
   font-family: "Rubik", sans-serif;
-  font-size: 1.35rem;
+  font-size: 1.2rem;
   font-weight: 700;
   color: var(--forest-dark);
   cursor: pointer;
@@ -448,28 +571,28 @@ h3 {
 .chest-banner {
   background: var(--wood);
   color: var(--white);
-  padding: 14px 20px;
-  border-radius: 12px;
+  padding: 10px 16px;
+  border-radius: 10px;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-size: 1.15rem;
-  margin-bottom: 20px;
+  font-size: 1.05rem;
+  margin-bottom: 12px;
 }
 
 .words-pool {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: 10px;
   justify-content: center;
 }
 
 .word-chip {
   background: #f8fafc;
   border: 2px solid #94a3b8;
-  border-radius: 12px;
-  padding: 12px 20px;
-  font-size: 1.15rem;
+  border-radius: 10px;
+  padding: 8px 16px;
+  font-size: 1.05rem;
   font-weight: 700;
   cursor: pointer;
   transition: all 0.15s;
@@ -493,23 +616,23 @@ h3 {
   justify-content: space-between;
   align-items: center;
   background: var(--forest-pale);
-  padding: 14px;
-  border-radius: 14px;
-  margin-bottom: 20px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  margin-bottom: 10px;
   gap: 6px;
 }
 
 .maze-step {
   flex: 1;
-  height: 36px;
+  height: 30px;
   background: var(--white);
   border: 2px solid var(--forest-light);
-  border-radius: 8px;
+  border-radius: 6px;
   display: flex;
   align-items: center;
   justify-content: center;
   font-weight: 800;
-  font-size: 0.9rem;
+  font-size: 0.85rem;
 }
 
 .maze-step.done {
@@ -520,24 +643,24 @@ h3 {
 .maze-step.current {
   background: var(--gold);
   border-color: var(--wood-dark);
-  transform: scale(1.1);
+  transform: scale(1.08);
 }
 
 .letters-grid {
   display: flex;
   justify-content: center;
-  gap: 14px;
+  gap: 12px;
 }
 
 .btn-letter {
-  width: 68px;
-  height: 68px;
+  width: 56px;
+  height: 56px;
   font-family: "Rubik", sans-serif;
-  font-size: 1.6rem;
+  font-size: 1.4rem;
   font-weight: 800;
   background: var(--forest-pale);
   border: 3px solid var(--forest-main);
-  border-radius: 14px;
+  border-radius: 12px;
   cursor: pointer;
   transition: all 0.15s;
 }
@@ -551,18 +674,18 @@ h3 {
 .notebook-paper {
   background: #fffef0;
   border: 2px solid #d4c5a9;
-  border-radius: 12px;
-  padding: 24px;
-  font-size: 1.25rem;
-  line-height: 2.1;
-  margin-bottom: 20px;
+  border-radius: 10px;
+  padding: 12px 16px;
+  font-size: 1.08rem;
+  line-height: 1.75;
+  margin-bottom: 10px;
 }
 
 .clickable-word {
   display: inline-block;
-  padding: 2px 6px;
-  margin: 0 2px;
-  border-radius: 6px;
+  padding: 1px 5px;
+  margin: 0 1px;
+  border-radius: 5px;
   cursor: pointer;
   transition: background 0.15s;
 }
@@ -583,44 +706,50 @@ h3 {
   font-weight: 800;
 }
 
+.task-actions {
+  text-align: center;
+}
+
 /* 5. stanoviště - 3 možnosti */
 .choices-three {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-  gap: 14px;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
 }
 
 /* Finále a PIN */
 .final-card {
   text-align: center;
+  align-items: center;
 }
 
 .pin-inputs {
   display: flex;
   justify-content: center;
-  gap: 12px;
-  margin: 24px 0;
+  gap: 10px;
+  margin: 12px 0;
 }
 
 .pin-box {
-  width: 56px;
-  height: 68px;
+  width: 50px;
+  height: 58px;
   font-family: "Rubik", sans-serif;
-  font-size: 2rem;
+  font-size: 1.7rem;
   font-weight: 800;
   text-align: center;
   border: 3px solid var(--wood);
-  border-radius: 12px;
+  border-radius: 10px;
   background: var(--cream);
 }
 
 /* Zpětná vazba */
 .feedback-msg {
-  margin-top: 18px;
+  margin-top: 8px;
   font-weight: 800;
-  font-size: 1.05rem;
+  font-size: 0.95rem;
   text-align: center;
-  min-height: 28px;
+  min-height: 22px;
+  flex-shrink: 0;
 }
 
 .feedback-ok {
@@ -631,74 +760,101 @@ h3 {
   color: var(--danger);
 }
 
-/* Diplom */
+/* Diplom (povolí scrolování pouze pokud je seznam chyb delší) */
+#view-diploma {
+  overflow-y: auto;
+}
+
 .diploma-container {
   background: #fffdf7;
-  padding: 24px;
+  padding: 16px;
   border-radius: var(--radius);
   box-shadow: var(--shadow);
-  margin-bottom: 24px;
+  margin-bottom: 14px;
 }
 
 .diploma-border {
-  border: 6px double var(--wood);
+  border: 5px double var(--wood);
   border-radius: 12px;
-  padding: 36px 24px;
+  padding: 20px 18px;
   text-align: center;
 }
 
 .diploma-icons {
-  font-size: 3rem;
-  margin-bottom: 10px;
+  font-size: 2.2rem;
+  margin-bottom: 6px;
 }
 
 .diploma-name {
   font-family: "Rubik", sans-serif;
-  font-size: 2.2rem;
+  font-size: 1.8rem;
   color: var(--forest-main);
   border-bottom: 2px solid var(--wood);
   display: inline-block;
-  padding: 4px 32px;
-  margin: 16px 0;
+  padding: 2px 24px;
+  margin: 10px 0;
 }
 
 .diploma-text {
-  font-size: 1.15rem;
-  margin-bottom: 20px;
+  font-size: 1rem;
+  margin-bottom: 12px;
 }
 
 .diploma-stats {
   font-weight: 700;
   color: var(--wood-dark);
-  margin-bottom: 24px;
+  margin-bottom: 14px;
 }
 
 .diploma-footer {
   display: flex;
   justify-content: space-between;
-  font-size: 0.9rem;
+  font-size: 0.85rem;
   color: #4b5563;
   border-top: 1px solid #e5e7eb;
-  padding-top: 12px;
+  padding-top: 8px;
 }
 
 .diploma-actions {
   display: flex;
   justify-content: center;
-  gap: 16px;
+  gap: 14px;
+  padding-bottom: 12px;
 }
 
 #mistakes-review {
-  margin-bottom: 24px;
+  margin-bottom: 14px;
+  flex: none;
 }
 
 #mistakes-list {
-  margin-top: 12px;
-  padding-left: 24px;
+  margin-top: 8px;
+  padding-left: 20px;
+  font-size: 0.92rem;
 }
 
-#mistakes-list li {
-  margin-bottom: 6px;
+/* Záložní zobrazení pro úzké telefony */
+@media (max-width: 720px) {
+  #game-wrapper,
+  .screen {
+    height: auto;
+    min-height: 100vh;
+    overflow-y: auto;
+  }
+  .stations-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+    padding-top: 74px;
+  }
+  .station-card {
+    position: static;
+    transform: none;
+    width: auto;
+  }
+  .station-card:hover {
+    transform: scale(1.04);
+  }
 }
 
 /* Tisk diplomu */
