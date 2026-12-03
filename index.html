@@ -91,7 +91,11 @@
 
       <!-- Průvodce mýval Míša -->
       <aside class="guide-box">
-        <div class="guide-avatar">🦝</div>
+        <img
+          src="images/myval-pruvodce.jpg"
+          alt="Mýval Míša"
+          class="guide-avatar-img"
+        />
         <div class="guide-content">
           <strong>Mýval Míša radí:</strong>
           <p id="guide-text">
@@ -114,35 +118,55 @@
             <div class="stations-grid">
               <button class="station-card" data-station="1" id="card-station-1">
                 <span class="station-status" id="status-1">1. úkol</span>
-                <div class="station-icon">🌉</div>
+                <img
+                  src="images/ikona-1.png"
+                  alt="Mýtná brána"
+                  class="station-icon-img"
+                />
                 <h3>Mýtná brána u potoka</h3>
                 <p>Dvojice slov (mýt / mít)</p>
               </button>
 
               <button class="station-card" data-station="2" id="card-station-2">
                 <span class="station-status" id="status-2">2. úkol</span>
-                <div class="station-icon">🧰</div>
+                <img
+                  src="images/ikona-2.png"
+                  alt="Mývalova komůrka"
+                  class="station-icon-img"
+                />
                 <h3>Mývalova komůrka</h3>
                 <p>Třídění příbuzných slov</p>
               </button>
 
               <button class="station-card" data-station="3" id="card-station-3">
                 <span class="station-status" id="status-3">3. úkol</span>
-                <div class="station-icon">🌿</div>
+                <img
+                  src="images/ikona-3.png"
+                  alt="Stezka přes mýtinu"
+                  class="station-icon-img"
+                />
                 <h3>Stezka přes mýtinu</h3>
                 <p>Bludiště s doplňováním i/y</p>
               </button>
 
               <button class="station-card" data-station="4" id="card-station-4">
                 <span class="station-status" id="status-4">4. úkol</span>
-                <div class="station-icon">🔍</div>
+                <img
+                  src="images/ikona-4.png"
+                  alt="Zápisník strážce"
+                  class="station-icon-img"
+                />
                 <h3>Zápisník strážce</h3>
                 <p>Hledání chyb v hlášení</p>
               </button>
 
               <button class="station-card" data-station="5" id="card-station-5">
                 <span class="station-status" id="status-5">5. úkol</span>
-                <div class="station-icon">🪵</div>
+                <img
+                  src="images/ikona-5.png"
+                  alt="Hádanky u pařezu"
+                  class="station-icon-img"
+                />
                 <h3>Hádanky u pařezu</h3>
                 <p>Význam vyjmenovaných slov</p>
               </button>
@@ -153,7 +177,11 @@
                 id="card-station-final"
               >
                 <span class="station-status">FINÁLE</span>
-                <div class="station-icon">🚪</div>
+                <img
+                  src="images/ikona-6.png"
+                  alt="Brána kouzelné mýtiny"
+                  class="station-icon-img"
+                />
                 <h3>Brána kouzelné mýtiny</h3>
                 <p>Zadej 5 získaných číslic</p>
               </button>
@@ -164,6 +192,11 @@
         <!-- 1. STANOVIŠTĚ: Mýtná brána u potoka -->
         <section id="view-station-1" class="view hidden">
           <div class="task-card">
+            <img
+              src="images/stanoviste-1.jpg"
+              alt="Mýtná brána u potoka"
+              class="station-banner"
+            />
             <div class="task-header">
               <h2>1. Mýtná brána u potoka</h2>
               <span class="progress-pill" id="s1-progress">1 / 8</span>
@@ -174,9 +207,7 @@
 
             <div class="sentence-box" id="s1-sentence">Načítám větu...</div>
 
-            <div class="choices-two" id="s1-choices">
-              <!-- Tlačítka doplní JS -->
-            </div>
+            <div class="choices-two" id="s1-choices"></div>
             <div class="feedback-msg" id="s1-feedback"></div>
           </div>
         </section>
@@ -184,6 +215,11 @@
         <!-- 2. STANOVIŠTĚ: Mývalova komůrka s 5 truhličkami -->
         <section id="view-station-2" class="view hidden">
           <div class="task-card">
+            <img
+              src="images/stanoviste-2.jpg"
+              alt="Mývalova komůrka"
+              class="station-banner"
+            />
             <div class="task-header">
               <h2>2. Mývalova komůrka s truhličkami</h2>
               <span class="progress-pill" id="s2-progress">1 / 5</span>
@@ -198,9 +234,7 @@
               <span id="s2-chest-count">Nalezeno: 0 / 3</span>
             </div>
 
-            <div class="words-pool" id="s2-words">
-              <!-- Kartičky slov doplní JS -->
-            </div>
+            <div class="words-pool" id="s2-words"></div>
             <div class="feedback-msg" id="s2-feedback"></div>
           </div>
         </section>
@@ -208,6 +242,11 @@
         <!-- 3. STANOVIŠTĚ: Stezka přes lesní mýtinu (Bludiště) -->
         <section id="view-station-3" class="view hidden">
           <div class="task-card">
+            <img
+              src="images/stanoviste-3.jpg"
+              alt="Stezka přes lesní mýtinu"
+              class="station-banner"
+            />
             <div class="task-header">
               <h2>3. Stezka přes lesní mýtinu</h2>
               <span class="progress-pill" id="s3-progress">Krok 0 / 8</span>
@@ -217,9 +256,7 @@
               Pozor, chyba tě vrátí o krok zpět!
             </p>
 
-            <div class="maze-track" id="s3-track">
-              <!-- Kroky vygeneruje JS -->
-            </div>
+            <div class="maze-track" id="s3-track"></div>
 
             <div class="sentence-box" id="s3-word-box">Načítám...</div>
 
@@ -236,6 +273,11 @@
         <!-- 4. STANOVIŠTĚ: Zápisník lesního strážce (Detektivní lupa) -->
         <section id="view-station-4" class="view hidden">
           <div class="task-card">
+            <img
+              src="images/stanoviste-4.jpg"
+              alt="Zápisník lesního strážce"
+              class="station-banner"
+            />
             <div class="task-header">
               <h2>4. Zápisník lesního strážce</h2>
               <span class="progress-pill" id="s4-progress"
@@ -248,9 +290,7 @@
               slova je označ a pak dej zkontrolovat!
             </p>
 
-            <div class="notebook-paper" id="s4-text">
-              <!-- Klikací slova doplní JS -->
-            </div>
+            <div class="notebook-paper" id="s4-text"></div>
 
             <div class="task-actions">
               <button id="s4-check-btn" class="btn btn-primary">
@@ -264,6 +304,11 @@
         <!-- 5. STANOVIŠTĚ: Lesní hádanky u starého pařezu -->
         <section id="view-station-5" class="view hidden">
           <div class="task-card">
+            <img
+              src="images/stanoviste-5.jpg"
+              alt="Lesní hádanky u starého pařezu"
+              class="station-banner"
+            />
             <div class="task-header">
               <h2>5. Lesní hádanky u starého pařezu</h2>
               <span class="progress-pill" id="s5-progress">1 / 5</span>
@@ -274,9 +319,7 @@
 
             <div class="riddle-box" id="s5-riddle">Načítám hádanku...</div>
 
-            <div class="choices-three" id="s5-choices">
-              <!-- Možnosti doplní JS -->
-            </div>
+            <div class="choices-three" id="s5-choices"></div>
             <div class="feedback-msg" id="s5-feedback"></div>
           </div>
         </section>
@@ -284,6 +327,11 @@
         <!-- FINÁLE: Odemknutí brány -->
         <section id="view-final" class="view hidden">
           <div class="task-card final-card">
+            <img
+              src="images/brana-finale.jpg"
+              alt="Brána kouzelné mýtiny"
+              class="station-banner"
+            />
             <h2>🚪 Brána kouzelné mýtiny</h2>
             <p>
               Zadej 5 číslic, které jsi získal na jednotlivých stanovištích:
