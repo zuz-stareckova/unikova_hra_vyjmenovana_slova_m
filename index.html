@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="cs">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tajemství kouzelné mýtiny | Vyjmenovaná slova po M</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800&family=Rubik:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- Vstupní obrazovka -->
+    <div id="login-screen" class="screen active">
+      <div class="card login-card">
+        <div class="badge">3. třída • Český jazyk</div>
+        <h1>🌲 Tajemství kouzelné mýtiny</h1>
+        <p class="story-quote">
+          „Hihihi! Všechna I a Y po M jsem zamkl do brány mýtiny! Nikdi mě
+          nechitíte a lesní bránu neotevřete!“<br /><strong
+            >— Skřítek Popleta</strong
+          >
+        </p>
+        <p>
+          Zadej své jméno a kód třídy od paní učitelky, abys mohl pomoci mývalu
+          Míšovi.
+        </p>
+
+        <div class="form-group">
+          <label for="player-name">Tvé jméno nebo přezdívka:</label>
+          <input
+            type="text"
+            id="player-name"
+            placeholder="Např. Anička"
+            autocomplete="off"
+          />
+        </div>
+        <div class="form-group">
+          <label for="class-code"
+            >Kód třídy (nebo nech prázdné pro volnou hru):</label
+          >
+          <input
+            type="text"
+            id="class-code"
+            placeholder="Např. 3A"
+            autocomplete="off"
+          />
+        </div>
+        <button id="start-btn" class="btn btn-primary btn-large">
+          Odemknout hru 🦝
+        </button>
+      </div>
+    </div>
+
+    <!-- Hlavní herní rozhraní -->
+    <div id="game-wrapper" class="hidden">
+      <!-- Horní lišta -->
+      <header class="top-bar">
+        <div class="top-left">
+          <span class="game-title">🌲 Kouzelná mýtina</span>
+          <button id="btn-back-map" class="btn btn-small btn-secondary hidden">
+            🗺️ Zpět na mapu
+          </button>
+        </div>
+
+        <div class="code-display" title="Tvůj tajný kód k bráně mýtiny">
+          <span>Kód brány:</span>
+          <div class="code-slots">
+            <span class="code-slot" id="slot-1">?</span>
+            <span class="code-slot" id="slot-2">?</span>
+            <span class="code-slot" id="slot-3">?</span>
+            <span class="code-slot" id="slot-4">?</span>
+            <span class="code-slot" id="slot-5">?</span>
+          </div>
+        </div>
+
+        <div class="top-right">
+          <span id="player-badge" class="player-badge">Hráč</span>
+          <button
+            id="btn-sound"
+            class="btn btn-small btn-icon"
+            title="Zapnout/vypnout zvuky"
+          >
+            🔊 Zvuk
+          </button>
+        </div>
+      </header>
+
+      <!-- Průvodce mýval Míša -->
+      <aside class="guide-box">
+        <div class="guide-avatar">🦝</div>
+        <div class="guide-content">
+          <strong>Mýval Míša radí:</strong>
+          <p id="guide-text">
+            Vítej na kouzelné mýtině! Vyber si libovolné stanoviště na mapě a
+            získej všech 5 číslic kódu.
+          </p>
+        </div>
+      </aside>
+
+      <!-- Hlavní obsahová plocha -->
+      <main id="main-stage">
+        <!-- 0. MAPA MÝTINY -->
+        <section id="view-map" class="view active">
+          <div class="map-container" id="map-bg">
+            <div class="map-header">
+              <h2>Mapa kouzelné mýtiny</h2>
+              <p>Splň všech 5 úkolů v lese a otevři zakletou bránu!</p>
+            </div>
+
+            <div class="stations-grid">
+              <button class="station-card" data-station="1" id="card-station-1">
+                <span class="station-status" id="status-1">1. úkol</span>
+                <div class="station-icon">🌉</div>
+                <h3>Mýtná brána u potoka</h3>
+                <p>Dvojice slov (mýt / mít)</p>
+              </button>
+
+              <button class="station-card" data-station="2" id="card-station-2">
+                <span class="station-status" id="status-2">2. úkol</span>
+                <div class="station-icon">🧰</div>
+                <h3>Mývalova komůrka</h3>
+                <p>Třídění příbuzných slov</p>
+              </button>
+
+              <button class="station-card" data-station="3" id="card-station-3">
+                <span class="station-status" id="status-3">3. úkol</span>
+                <div class="station-icon">🌿</div>
+                <h3>Stezka přes mýtinu</h3>
+                <p>Bludiště s doplňováním i/y</p>
+              </button>
+
+              <button class="station-card" data-station="4" id="card-station-4">
+                <span class="station-status" id="status-4">4. úkol</span>
+                <div class="station-icon">🔍</div>
+                <h3>Zápisník strážce</h3>
+                <p>Hledání chyb v hlášení</p>
+              </button>
+
+              <button class="station-card" data-station="5" id="card-station-5">
+                <span class="station-status" id="status-5">5. úkol</span>
+                <div class="station-icon">🪵</div>
+                <h3>Hádanky u pařezu</h3>
+                <p>Význam vyjmenovaných slov</p>
+              </button>
+
+              <button
+                class="station-card station-final"
+                data-station="final"
+                id="card-station-final"
+              >
+                <span class="station-status">FINÁLE</span>
+                <div class="station-icon">🚪</div>
+                <h3>Brána kouzelné mýtiny</h3>
+                <p>Zadej 5 získaných číslic</p>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 1. STANOVIŠTĚ: Mýtná brána u potoka -->
+        <section id="view-station-1" class="view hidden">
+          <div class="task-card">
+            <div class="task-header">
+              <h2>1. Mýtná brána u potoka</h2>
+              <span class="progress-pill" id="s1-progress">1 / 8</span>
+            </div>
+            <p class="task-instruction">
+              Klikni na kámen se slovem, které významem správně patří do věty.
+            </p>
+
+            <div class="sentence-box" id="s1-sentence">Načítám větu...</div>
+
+            <div class="choices-two" id="s1-choices">
+              <!-- Tlačítka doplní JS -->
+            </div>
+            <div class="feedback-msg" id="s1-feedback"></div>
+          </div>
+        </section>
+
+        <!-- 2. STANOVIŠTĚ: Mývalova komůrka s 5 truhličkami -->
+        <section id="view-station-2" class="view hidden">
+          <div class="task-card">
+            <div class="task-header">
+              <h2>2. Mývalova komůrka s truhličkami</h2>
+              <span class="progress-pill" id="s2-progress">1 / 5</span>
+            </div>
+            <p class="task-instruction" id="s2-instruction">
+              Do truhličky ulož všechna slova příbuzná ke zadanému vyjmenovanému
+              slovu.
+            </p>
+
+            <div class="chest-banner">
+              <span>Truhlička: <strong id="s2-root-word">MYŠ</strong></span>
+              <span id="s2-chest-count">Nalezeno: 0 / 3</span>
+            </div>
+
+            <div class="words-pool" id="s2-words">
+              <!-- Kartičky slov doplní JS -->
+            </div>
+            <div class="feedback-msg" id="s2-feedback"></div>
+          </div>
+        </section>
+
+        <!-- 3. STANOVIŠTĚ: Stezka přes lesní mýtinu (Bludiště) -->
+        <section id="view-station-3" class="view hidden">
+          <div class="task-card">
+            <div class="task-header">
+              <h2>3. Stezka přes lesní mýtinu</h2>
+              <span class="progress-pill" id="s3-progress">Krok 0 / 8</span>
+            </div>
+            <p class="task-instruction">
+              Doplň správné písmeno (i, í, y, ý) a převeď mývala přes 8 kamenů.
+              Pozor, chyba tě vrátí o krok zpět!
+            </p>
+
+            <div class="maze-track" id="s3-track">
+              <!-- Kroky vygeneruje JS -->
+            </div>
+
+            <div class="sentence-box" id="s3-word-box">Načítám...</div>
+
+            <div class="letters-grid" id="s3-letters">
+              <button class="btn-letter" data-letter="i">i</button>
+              <button class="btn-letter" data-letter="í">í</button>
+              <button class="btn-letter" data-letter="y">y</button>
+              <button class="btn-letter" data-letter="ý">ý</button>
+            </div>
+            <div class="feedback-msg" id="s3-feedback"></div>
+          </div>
+        </section>
+
+        <!-- 4. STANOVIŠTĚ: Zápisník lesního strážce (Detektivní lupa) -->
+        <section id="view-station-4" class="view hidden">
+          <div class="task-card">
+            <div class="task-header">
+              <h2>4. Zápisník lesního strážce</h2>
+              <span class="progress-pill" id="s4-progress"
+                >Označeno: 0 / 4</span
+              >
+            </div>
+            <p class="task-instruction">
+              Skřítek Popleta udělal v hlášení přesně
+              <strong>4 pravopisné chyby</strong>. Kliknutím na celá chybná
+              slova je označ a pak dej zkontrolovat!
+            </p>
+
+            <div class="notebook-paper" id="s4-text">
+              <!-- Klikací slova doplní JS -->
+            </div>
+
+            <div class="task-actions">
+              <button id="s4-check-btn" class="btn btn-primary">
+                🔍 Zkontrolovat označené chyby
+              </button>
+            </div>
+            <div class="feedback-msg" id="s4-feedback"></div>
+          </div>
+        </section>
+
+        <!-- 5. STANOVIŠTĚ: Lesní hádanky u starého pařezu -->
+        <section id="view-station-5" class="view hidden">
+          <div class="task-card">
+            <div class="task-header">
+              <h2>5. Lesní hádanky u starého pařezu</h2>
+              <span class="progress-pill" id="s5-progress">1 / 5</span>
+            </div>
+            <p class="task-instruction">
+              Přečti si hádanku a vyber slovo, které přesně odpovídá popisu.
+            </p>
+
+            <div class="riddle-box" id="s5-riddle">Načítám hádanku...</div>
+
+            <div class="choices-three" id="s5-choices">
+              <!-- Možnosti doplní JS -->
+            </div>
+            <div class="feedback-msg" id="s5-feedback"></div>
+          </div>
+        </section>
+
+        <!-- FINÁLE: Odemknutí brány -->
+        <section id="view-final" class="view hidden">
+          <div class="task-card final-card">
+            <h2>🚪 Brána kouzelné mýtiny</h2>
+            <p>
+              Zadej 5 číslic, které jsi získal na jednotlivých stanovištích:
+            </p>
+
+            <div class="pin-inputs">
+              <input
+                type="text"
+                maxlength="1"
+                class="pin-box"
+                id="pin-1"
+                inputmode="numeric"
+              />
+              <input
+                type="text"
+                maxlength="1"
+                class="pin-box"
+                id="pin-2"
+                inputmode="numeric"
+              />
+              <input
+                type="text"
+                maxlength="1"
+                class="pin-box"
+                id="pin-3"
+                inputmode="numeric"
+              />
+              <input
+                type="text"
+                maxlength="1"
+                class="pin-box"
+                id="pin-4"
+                inputmode="numeric"
+              />
+              <input
+                type="text"
+                maxlength="1"
+                class="pin-box"
+                id="pin-5"
+                inputmode="numeric"
+              />
+            </div>
+
+            <button id="btn-unlock-gate" class="btn btn-primary btn-large">
+              Odemknout bránu 🔓
+            </button>
+            <div class="feedback-msg" id="final-feedback"></div>
+          </div>
+        </section>
+
+        <!-- DIPLOM A SHRNUTÍ -->
+        <section id="view-diploma" class="view hidden">
+          <div class="diploma-container" id="diploma-print-area">
+            <div class="diploma-border">
+              <div class="diploma-icons">🏆 🌲 🦝</div>
+              <h1>DIPLOM STRÁŽCE MÝTINY</h1>
+              <p class="diploma-sub">Uděluje se úspěšnému detektivovi:</p>
+              <div class="diploma-name" id="diploma-player-name">
+                Jméno žáka
+              </div>
+              <p class="diploma-text">
+                za odemčení kouzelné lesní mýtiny, přelstění skřítka Poplety<br />
+                a výbornou znalost <strong>vyjmenovaných slov po M</strong>!
+              </p>
+              <div class="diploma-stats" id="diploma-stats"></div>
+              <div class="diploma-footer">
+                <span>Moudrý mýval Míša &amp; Lesní království</span>
+                <span id="diploma-date"></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Přehled chyb k procvičení (pokud nějaké byly) -->
+          <div id="mistakes-review" class="task-card hidden">
+            <h3>
+              📝 Tvoje tréninkové okénko (slova, na která si dát příště pozor):
+            </h3>
+            <ul id="mistakes-list"></ul>
+          </div>
+
+          <div class="diploma-actions no-print">
+            <button id="btn-print" class="btn btn-primary btn-large">
+              🖨️ Vytisknout diplom
+            </button>
+            <button id="btn-restart" class="btn btn-secondary">
+              Hrát znovu
+            </button>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="game.js"></script>
+  </body>
+</html>

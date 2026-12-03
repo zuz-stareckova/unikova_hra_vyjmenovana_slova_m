@@ -1,0 +1,690 @@
+:root {
+  --forest-dark: #1b4332;
+  --forest-main: #2d6a4f;
+  --forest-light: #52b788;
+  --forest-pale: #d8f3dc;
+  --cream: #fefae0;
+  --wood: #bc6c25;
+  --wood-dark: #7f4f24;
+  --gold: #ffb703;
+  --danger: #d62828;
+  --text-dark: #1f2937;
+  --white: #ffffff;
+  --shadow: 0 8px 24px rgba(27, 67, 50, 0.14);
+  --radius: 18px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Nunito", sans-serif;
+  background: linear-gradient(135deg, #d8f3dc 0%, #b7e4c7 100%);
+  color: var(--text-dark);
+  min-height: 100vh;
+  line-height: 1.5;
+}
+
+h1,
+h2,
+h3 {
+  font-family: "Rubik", sans-serif;
+  color: var(--forest-dark);
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* Tlačítka */
+.btn {
+  font-family: "Rubik", sans-serif;
+  border: none;
+  border-radius: 12px;
+  padding: 12px 22px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease,
+    background 0.2s;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+.btn-primary {
+  background: var(--forest-main);
+  color: var(--white);
+}
+
+.btn-primary:hover {
+  background: var(--forest-dark);
+}
+
+.btn-secondary {
+  background: var(--white);
+  color: var(--forest-dark);
+  border: 2px solid var(--forest-light);
+}
+
+.btn-large {
+  font-size: 1.15rem;
+  padding: 14px 30px;
+}
+
+.btn-small {
+  padding: 8px 14px;
+  font-size: 0.9rem;
+}
+
+/* Vstupní obrazovka */
+.screen {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.login-card {
+  background: var(--white);
+  max-width: 520px;
+  width: 100%;
+  padding: 36px;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  text-align: center;
+  border: 4px solid var(--forest-light);
+}
+
+.badge {
+  display: inline-block;
+  background: var(--forest-pale);
+  color: var(--forest-dark);
+  font-weight: 800;
+  padding: 4px 14px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  margin-bottom: 12px;
+}
+
+.login-card h1 {
+  font-size: 1.9rem;
+  margin-bottom: 16px;
+}
+
+.story-quote {
+  background: var(--cream);
+  border-left: 5px solid var(--wood);
+  padding: 14px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+  font-style: italic;
+  text-align: left;
+}
+
+.form-group {
+  text-align: left;
+  margin-bottom: 16px;
+}
+
+.form-group label {
+  display: block;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 12px 14px;
+  border: 2px solid #cbd5e1;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-family: inherit;
+}
+
+.form-group input:focus {
+  outline: none;
+  border-color: var(--forest-main);
+}
+
+/* Horní lišta */
+.top-bar {
+  background: var(--forest-dark);
+  color: var(--white);
+  padding: 12px 24px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.top-left,
+.top-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.game-title {
+  font-family: "Rubik", sans-serif;
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.code-display {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(255, 255, 255, 0.12);
+  padding: 6px 14px;
+  border-radius: 12px;
+}
+
+.code-slots {
+  display: flex;
+  gap: 6px;
+}
+
+.code-slot {
+  width: 32px;
+  height: 36px;
+  background: var(--white);
+  color: var(--forest-dark);
+  font-family: "Rubik", sans-serif;
+  font-weight: 800;
+  font-size: 1.2rem;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.code-slot.unlocked {
+  background: var(--gold);
+  color: #000;
+}
+
+.player-badge {
+  background: var(--forest-main);
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+/* Průvodce mýval */
+.guide-box {
+  max-width: 960px;
+  margin: 20px auto 0;
+  background: var(--cream);
+  border: 3px solid var(--wood);
+  border-radius: var(--radius);
+  padding: 14px 20px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  box-shadow: var(--shadow);
+}
+
+.guide-avatar {
+  font-size: 2.8rem;
+  background: var(--white);
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border: 2px solid var(--wood);
+}
+
+/* Hlavní plocha */
+#main-stage {
+  max-width: 960px;
+  margin: 20px auto 40px;
+  padding: 0 16px;
+}
+
+/* Mapa mýtiny */
+.map-container {
+  background: var(--white);
+  /* Až vygenerujeme obrázek mapy, odkomentujeme řádek níže: */
+  /* background-image: url('images/mapa-mytiny.png'); background-size: cover; */
+  border-radius: var(--radius);
+  padding: 28px;
+  box-shadow: var(--shadow);
+  border: 4px solid var(--forest-main);
+}
+
+.map-header {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.stations-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 18px;
+}
+
+.station-card {
+  background: var(--forest-pale);
+  border: 3px solid var(--forest-light);
+  border-radius: 16px;
+  padding: 20px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  position: relative;
+}
+
+.station-card:hover {
+  transform: translateY(-4px);
+  background: #c7f0d2;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.12);
+}
+
+.station-card.completed {
+  background: #fff3cd;
+  border-color: var(--gold);
+}
+
+.station-final {
+  background: #fde4cf;
+  border-color: var(--wood);
+}
+
+.station-status {
+  display: inline-block;
+  background: var(--forest-dark);
+  color: var(--white);
+  font-size: 0.78rem;
+  font-weight: 800;
+  padding: 3px 10px;
+  border-radius: 12px;
+  margin-bottom: 8px;
+}
+
+.station-card.completed .station-status {
+  background: #d97706;
+}
+
+.station-icon {
+  font-size: 2.6rem;
+  margin: 6px 0;
+}
+
+.station-card h3 {
+  font-size: 1.15rem;
+  margin-bottom: 4px;
+}
+
+.station-card p {
+  font-size: 0.9rem;
+  color: #374151;
+}
+
+/* Karty úkolů */
+.task-card {
+  background: var(--white);
+  border-radius: var(--radius);
+  padding: 30px;
+  box-shadow: var(--shadow);
+  border: 3px solid var(--forest-light);
+}
+
+.task-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  border-bottom: 2px solid var(--forest-pale);
+  padding-bottom: 14px;
+  margin-bottom: 16px;
+}
+
+.progress-pill {
+  background: var(--forest-pale);
+  color: var(--forest-dark);
+  font-weight: 800;
+  padding: 6px 14px;
+  border-radius: 20px;
+}
+
+.task-instruction {
+  font-size: 1.05rem;
+  margin-bottom: 20px;
+}
+
+.sentence-box,
+.riddle-box {
+  background: var(--cream);
+  border: 2px dashed var(--wood);
+  border-radius: 14px;
+  padding: 24px;
+  font-size: 1.4rem;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+/* 1. stanoviště - volba ze 2 */
+.choices-two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  max-width: 520px;
+  margin: 0 auto;
+}
+
+.choice-btn {
+  background: var(--forest-pale);
+  border: 3px solid var(--forest-main);
+  border-radius: 14px;
+  padding: 18px;
+  font-family: "Rubik", sans-serif;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--forest-dark);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.choice-btn:hover {
+  background: var(--forest-main);
+  color: var(--white);
+}
+
+/* 2. stanoviště - truhličky */
+.chest-banner {
+  background: var(--wood);
+  color: var(--white);
+  padding: 14px 20px;
+  border-radius: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 1.15rem;
+  margin-bottom: 20px;
+}
+
+.words-pool {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+}
+
+.word-chip {
+  background: #f8fafc;
+  border: 2px solid #94a3b8;
+  border-radius: 12px;
+  padding: 12px 20px;
+  font-size: 1.15rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.word-chip:hover {
+  border-color: var(--forest-main);
+  background: var(--forest-pale);
+}
+
+.word-chip.found {
+  background: var(--forest-light);
+  color: var(--white);
+  border-color: var(--forest-dark);
+  cursor: default;
+}
+
+/* 3. stanoviště - bludiště */
+.maze-track {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--forest-pale);
+  padding: 14px;
+  border-radius: 14px;
+  margin-bottom: 20px;
+  gap: 6px;
+}
+
+.maze-step {
+  flex: 1;
+  height: 36px;
+  background: var(--white);
+  border: 2px solid var(--forest-light);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 0.9rem;
+}
+
+.maze-step.done {
+  background: var(--forest-main);
+  color: var(--white);
+}
+
+.maze-step.current {
+  background: var(--gold);
+  border-color: var(--wood-dark);
+  transform: scale(1.1);
+}
+
+.letters-grid {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+}
+
+.btn-letter {
+  width: 68px;
+  height: 68px;
+  font-family: "Rubik", sans-serif;
+  font-size: 1.6rem;
+  font-weight: 800;
+  background: var(--forest-pale);
+  border: 3px solid var(--forest-main);
+  border-radius: 14px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.btn-letter:hover {
+  background: var(--forest-main);
+  color: var(--white);
+}
+
+/* 4. stanoviště - zápisník */
+.notebook-paper {
+  background: #fffef0;
+  border: 2px solid #d4c5a9;
+  border-radius: 12px;
+  padding: 24px;
+  font-size: 1.25rem;
+  line-height: 2.1;
+  margin-bottom: 20px;
+}
+
+.clickable-word {
+  display: inline-block;
+  padding: 2px 6px;
+  margin: 0 2px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.clickable-word:hover {
+  background: #fde68a;
+}
+
+.clickable-word.selected {
+  background: #fca5a5;
+  outline: 2px solid var(--danger);
+  font-weight: 800;
+}
+
+.clickable-word.corrected {
+  background: #bbf7d0;
+  outline: 2px solid var(--forest-main);
+  font-weight: 800;
+}
+
+/* 5. stanoviště - 3 možnosti */
+.choices-three {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 14px;
+}
+
+/* Finále a PIN */
+.final-card {
+  text-align: center;
+}
+
+.pin-inputs {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin: 24px 0;
+}
+
+.pin-box {
+  width: 56px;
+  height: 68px;
+  font-family: "Rubik", sans-serif;
+  font-size: 2rem;
+  font-weight: 800;
+  text-align: center;
+  border: 3px solid var(--wood);
+  border-radius: 12px;
+  background: var(--cream);
+}
+
+/* Zpětná vazba */
+.feedback-msg {
+  margin-top: 18px;
+  font-weight: 800;
+  font-size: 1.05rem;
+  text-align: center;
+  min-height: 28px;
+}
+
+.feedback-ok {
+  color: var(--forest-main);
+}
+
+.feedback-err {
+  color: var(--danger);
+}
+
+/* Diplom */
+.diploma-container {
+  background: #fffdf7;
+  padding: 24px;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  margin-bottom: 24px;
+}
+
+.diploma-border {
+  border: 6px double var(--wood);
+  border-radius: 12px;
+  padding: 36px 24px;
+  text-align: center;
+}
+
+.diploma-icons {
+  font-size: 3rem;
+  margin-bottom: 10px;
+}
+
+.diploma-name {
+  font-family: "Rubik", sans-serif;
+  font-size: 2.2rem;
+  color: var(--forest-main);
+  border-bottom: 2px solid var(--wood);
+  display: inline-block;
+  padding: 4px 32px;
+  margin: 16px 0;
+}
+
+.diploma-text {
+  font-size: 1.15rem;
+  margin-bottom: 20px;
+}
+
+.diploma-stats {
+  font-weight: 700;
+  color: var(--wood-dark);
+  margin-bottom: 24px;
+}
+
+.diploma-footer {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.9rem;
+  color: #4b5563;
+  border-top: 1px solid #e5e7eb;
+  padding-top: 12px;
+}
+
+.diploma-actions {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+}
+
+#mistakes-review {
+  margin-bottom: 24px;
+}
+
+#mistakes-list {
+  margin-top: 12px;
+  padding-left: 24px;
+}
+
+#mistakes-list li {
+  margin-bottom: 6px;
+}
+
+/* Tisk diplomu */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #diploma-print-area,
+  #diploma-print-area * {
+    visibility: visible;
+  }
+  #diploma-print-area {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    box-shadow: none;
+  }
+}
